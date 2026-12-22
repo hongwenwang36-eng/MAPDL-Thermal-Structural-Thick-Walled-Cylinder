@@ -1,0 +1,27 @@
+# encoding: utf-8
+import os
+import traceback
+
+root = "C:/Users/yangy/AppData/Local/Temp/cylinder_fig1_39eaa4dcc7"
+with open(os.path.join(root,"meshing_smooth.log"),"w") as log:
+    try:
+        Reset()
+        system = GetTemplate(TemplateName="Mesh").CreateSystem()
+        geom = system.GetContainer(ComponentName="Geometry")
+        geom.SetFile(FilePath=os.path.join(root,"cylinder_smooth.scdocx"))
+        mesh = system.GetContainer(ComponentName="Mesh")
+        mesh.Edit(Interactive=False)
+        try:
+            with open(os.path.join(root,"capture_smooth.py")) as script:
+                command = "root = %r\n" % root + script.read()
+            mesh.SendCommand(Language="Python", Command=command)
+        finally:
+            mesh.Exit(SaveDatabase=False)
+        if not os.path.exists(os.path.join(root,"meshing_geometry_smooth.png")):
+            raise RuntimeError("Missing native Meshing export")
+        log.write("MESHING_GEOMETRY_EXPORTED\n")
+    except Exception:
+        log.write(traceback.format_exc())
+        raise
+
+

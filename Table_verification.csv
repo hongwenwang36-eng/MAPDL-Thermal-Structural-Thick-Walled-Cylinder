@@ -1,0 +1,6 @@
+﻿Quantity,r_mm,Unit,Analytical,ANSYS_MCP,Absolute_difference,Relative_difference_percent
+Mid-wall temperature,30.0,degC,44.90224996,44.90231579,0.00006584,
+Inner hoop stress,20.0,MPa,-125.89422437,-127.02051200,1.12628763,0.89463
+Outer hoop stress,40.0,MPa,79.82006135,80.60153600,0.78147465,0.97905
+Inner radial displacement,20.0,um,5.58740429,5.58756595,0.00016166,0.00289
+Outer radial displacement,40.0,um,11.17480859,11.17509292,0.00028434,0.00254

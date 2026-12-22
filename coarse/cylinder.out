@@ -1,0 +1,855 @@
+
+ Ansys Mechanical Enterprise                       
+
+
+ *------------------------------------------------------------------*
+ |                                                                  |
+ |   W E L C O M E   T O   T H E   A N S Y S (R)  P R O G R A M     |
+ |                                                                  |
+ *------------------------------------------------------------------*
+
+
+
+
+ ***************************************************************
+ *         ANSYS MAPDL 2025 R1          LEGAL NOTICES          *
+ ***************************************************************
+ *                                                             *
+ * Copyright 1971-2025 Ansys, Inc.  All rights reserved.       *
+ * Unauthorized use, distribution or duplication is            *
+ * prohibited.                                                 *
+ *                                                             *
+ * Ansys is a registered trademark of Ansys, Inc. or its       *
+ * subsidiaries in the United States or other countries.       *
+ * See the Ansys, Inc. online documentation or the Ansys, Inc. *
+ * documentation CD or online help for the complete Legal      *
+ * Notice.                                                     *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * THIS ANSYS SOFTWARE PRODUCT AND PROGRAM DOCUMENTATION       *
+ * INCLUDE TRADE SECRETS AND CONFIDENTIAL AND PROPRIETARY      *
+ * PRODUCTS OF ANSYS, INC., ITS SUBSIDIARIES, OR LICENSORS.    *
+ * The software products and documentation are furnished by    *
+ * Ansys, Inc. or its subsidiaries under a software license    *
+ * agreement that contains provisions concerning               *
+ * non-disclosure, copying, length and nature of use,          *
+ * compliance with exporting laws, warranties, disclaimers,    *
+ * limitations of liability, and remedies, and other           *
+ * provisions.  The software products and documentation may be *
+ * used, disclosed, transferred, or copied only in accordance  *
+ * with the terms and conditions of that software license      *
+ * agreement.                                                  *
+ *                                                             *
+ * Ansys, Inc. is a UL registered                              *
+ * ISO 9001:2015 company.                                      *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * This product is subject to U.S. laws governing export and   *
+ * re-export.                                                  *
+ *                                                             *
+ * For U.S. Government users, except as specifically granted   *
+ * by the Ansys, Inc. software license agreement, the use,     *
+ * duplication, or disclosure by the United States Government  *
+ * is subject to restrictions stated in the Ansys, Inc.        *
+ * software license agreement and FAR 12.212 (for non-DOD      *
+ * licenses).                                                  *
+ *                                                             *
+ ***************************************************************
+
+ 2025 R1 
+     
+ Point Releases and Patches installed:   
+     
+ Ansys, Inc. License Manager 2025 R1 
+ Viewer 2025 R1  
+ Discovery (full install) 2025 R1
+ Core WB Files 2025 R1   
+ Ansys Dynamic Reporting 2025 R1 
+ BladeModeler 2025 R1
+ CFD-Post only 2025 R1   
+ CFX (includes CFD-Post) 2025 R1 
+ Chemkin 2025 R1 
+ EnSight 2025 R1 
+ FENSAP-ICE 2025 R1  
+ Fluent (includes CFD-Post) 2025 R1  
+ Polyflow (includes CFD-Post) 2025 R1
+ Forte (includes EnSight) 2025 R1
+ ICEM CFD 2025 R1
+ Rocky 2025 R1   
+ TurboGrid 2025 R1   
+ optiSLang 2025 R1   
+ Remote Solve Manager Standalone Services 2025 R1
+ Autodyn 2025 R1 
+ Customization Files for User Programmable Features 2025 R1  
+ LS-DYNA 2025 R1 
+ Material Calibration App 2025 R1
+ Material Designer 2025 R1   
+ Mechanical Products 2025 R1 
+ Motion 2025 R1  
+ Sherlock 2025 R1
+ ACIS Geometry Interface 2025 R1 
+ AutoCAD Geometry Interface 2025 R1  
+ Catia, Version 4 Geometry Interface 2025 R1 
+ Catia, Version 5 Geometry Interface 2025 R1 
+ Catia, Version 6 Geometry Interface 2025 R1 
+ Creo Elements/Direct Modeling Geometry Interface 2025 R1
+ Creo Parametric Geometry Interface 2025 R1  
+ Inventor Geometry Interface 2025 R1 
+ JTOpen Geometry Interface 2025 R1   
+ NX Geometry Interface 2025 R1   
+ Parasolid Geometry Interface  2025 R1   
+ Solid Edge Geometry Interface 2025 R1   
+ SOLIDWORKS Geometry Interface 2025 R1   
+
+
+          *****  MAPDL COMMAND LINE ARGUMENTS  *****
+  INITIAL JOBNAME              = cylinder                                                                                                                                                                                                                                                
+  BATCH MODE REQUESTED (-b)    = LIST
+  INPUT FILE COPY MODE (-c)    = COPY
+  INPUT FILE NAME              = C:\Users\yangy\AppData\Local\Temp\cyl_20261207_133748\cylinder.dat
+  OUTPUT FILE NAME             = C:\Users\yangy\AppData\Local\Temp\cyl_20261207_133748\cylinder.out
+
+ RELEASE= 2025 R1              BUILD= 25.1      UP20241202   VERSION=WINDOWS x64 
+ CURRENT JOBNAME=cylinder0  13:38:27  DEC 07, 2026 CP=      0.094
+
+     1  /batch  
+     2  /title,Steady conduction and thermal stress in a long thick cylinder
+     3  ! SI: metres, pascals, degrees Celsius. x = radius; y = axial coordinate.   
+     4  /prep7  
+     5  nr=40   
+     6  nz=20   
+     7  pitch=0.0005
+     8  et,1,plane55
+     9  keyopt,1,3,1
+    10  mp,kxx,1,45 
+    11  *do,j,0,nz  
+    12  *do,i,0,nr  
+    13  nid=1+i+(nr+1)*j
+    14  n,nid,0.020+i*pitch,j*pitch 
+    15  *enddo  
+    16  *enddo  
+    17  type,1  
+    18  mat,1   
+    19  *do,j,0,nz-1
+    20  *do,i,0,nr-1
+    21  nid=1+i+(nr+1)*j
+    22  e,nid,nid+1,nid+nr+2,nid+nr+1   
+    23  *enddo  
+    24  *enddo  
+    25  finish  
+    26  /solu   
+    27  antype,static   
+    28  nsel,s,loc,x,0.020  
+    29  d,all,temp,80   
+    30  nsel,s,loc,x,0.040  
+    31  d,all,temp,20   
+    32  allsel  
+    33  solve   
+    34  finish  
+    35  /post1  
+    36  set,last
+    37  *get,nn,node,0,count
+    38  *dim,tfield,array,nn
+    39  *do,i,1,nn  
+    40  *get,tfield(i),node,i,temp  
+    41  *enddo  
+    42  finish  
+    43  /prep7  
+    44  ddele,all,temp  
+    45  et,2,plane182   
+    46  keyopt,2,3,1
+    47  emodif,all,type,2   
+    48  mp,ex,1,2e11
+    49  mp,prxy,1,0.30  
+    50  mp,alpx,1,12e-6 
+    51  finish  
+    52  /solu   
+    53  antype,static   
+    54  tref,20 
+    55  nsel,s,loc,y,0  
+    56  d,all,uy,0  
+    57  nsel,s,loc,y,0.010  
+    58  cp,1,uy,all 
+    59  allsel  
+    60  ldread,temp,1,1,,0,,rth 
+    61  solve   
+    62  finish  
+    63  /post1  
+    64  set,last
+    65  rsys,0  
+    66  *cfopen,nodes,csv   
+    67  *do,i,1,nn  
+    68  *get,rad,node,i,loc,x   
+    69  *get,axpos,node,i,loc,y 
+    70  *get,ur,node,i,u,x  
+    71  *get,uz,node,i,u,y  
+    72  *get,hoop,node,i,s,z
+    73  tval=tfield(i)  
+    74  *vwrite,i,rad,axpos,tval,ur,uz,hoop 
+    75  (F6.0,6(',',E18.11))
+    76  *enddo  
+    77  *cfclos 
+    78  *get,ne,elem,0,count
+    79  *cfopen,elements,csv
+    80  *do,i,1,ne  
+    81  *get,n1,elem,i,node,1   
+    82  *get,n2,elem,i,node,2   
+    83  *get,n3,elem,i,node,3   
+    84  *get,n4,elem,i,node,4   
+    85  *vwrite,i,n1,n2,n3,n4   
+    86  (F7.0,4(',',F7.0))  
+    87  *enddo  
+    88  *cfclos 
+    89  finish  
+
+ RUN SETUP PROCEDURE FROM FILE= D:\Program Files\ANSYS Inc\v251\ANSYS\apdl\start.ans
+
+ /INPUT FILE= D:\Program Files\ANSYS Inc\v251\ANSYS\apdl\start.ans  LINE=       0
+
+ TITLE= 
+ Steady conduction and thermal stress in a long thick cylinder                 
+
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2025 R1          25.1     ***
+ Ansys Mechanical Enterprise                       
+ 20120530  VERSION=WINDOWS x64   13:38:28  DEC 07, 2026 CP=      0.484
+
+ Steady conduction and thermal stress in a long thick cylinder                 
+
+
+
+          ***** MAPDL ANALYSIS DEFINITION (PREP7) *****
+
+ PARAMETER NR =     40.00000000    
+
+ PARAMETER NZ =     20.00000000    
+
+ PARAMETER PITCH =    0.5000000000E-03
+
+ ELEMENT TYPE          1 IS PLANE55      2-D THERMAL SOLID           
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  TEMP
+  TWO-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PLANE55      AXI. THERMAL SOLID          
+  KEYOPT( 1- 6)=        0      0      1        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  TEMP
+  AXISYMMETRIC MODEL
+
+ MATERIAL          1     KXX  =   45.00000      
+
+ *DO LOOP ON PARAMETER= J FROM  0.0000     TO  20.000     BY  1.0000    
+
+ *DO LOOP ON PARAMETER= I FROM  0.0000     TO  40.000     BY  1.0000    
+
+ PARAMETER NID =     1.000000000    
+
+ NODE          1  KCS=      0  X,Y,Z= 0.20000E-001  0.0000       0.0000     
+
+ *ENDDO  INDEX= I                               
+
+ *ENDDO  INDEX= J                               
+
+ ELEMENT TYPE SET TO         1
+
+ MATERIAL NUMBER SET TO         1
+
+ *DO LOOP ON PARAMETER= J FROM  0.0000     TO  19.000     BY  1.0000    
+
+ *DO LOOP ON PARAMETER= I FROM  0.0000     TO  39.000     BY  1.0000    
+
+ PARAMETER NID =     1.000000000    
+
+ ELEMENT      1       1      2     43     42
+
+ *ENDDO  INDEX= I                               
+
+ *ENDDO  INDEX= J                               
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.500
+
+
+
+ *****  MAPDL SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ SELECT       FOR ITEM=LOC  COMPONENT=X     BETWEEN 0.20000E-01 AND  0.20000E-01
+   KABS=  0.  TOLERANCE= 0.100000E-03
+
+         21  NODES (OF        861  DEFINED) SELECTED BY  NSEL  COMMAND.
+
+ SPECIFIED CONSTRAINT TEMP FOR SELECTED NODES            1 TO         861 BY           1
+ REAL=  80.0000000       IMAG=  0.00000000    
+
+ SELECT       FOR ITEM=LOC  COMPONENT=X     BETWEEN 0.40000E-01 AND  0.40000E-01
+   KABS=  0.  TOLERANCE= 0.200000E-03
+
+         21  NODES (OF        861  DEFINED) SELECTED BY  NSEL  COMMAND.
+
+ SPECIFIED CONSTRAINT TEMP FOR SELECTED NODES            1 TO         861 BY           1
+ REAL=  20.0000000       IMAG=  0.00000000    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ *** NOTE ***                            CP =       0.531   TIME= 13:38:28
+ The automatic domain decomposition logic has selected the MESH domain   
+ decomposition method with 4 processes per solution.                     
+
+ *****  MAPDL SOLVE    COMMAND  *****
+
+ *** NOTE ***                            CP =       0.531   TIME= 13:38:28
+ Axisymmetric elements are present.  The nodal loads input with the F    
+ commands and the reaction forces are on a full circle basis.  This      
+ differs from the pre-MAPDL 5.0 interpretation.                          
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2025 R1          25.1     ***
+ Ansys Mechanical Enterprise                       
+ 20120530  VERSION=WINDOWS x64   13:38:28  DEC 07, 2026 CP=      0.531
+
+ Steady conduction and thermal stress in a long thick cylinder                 
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .AXISYMMETRIC         
+   DEGREES OF FREEDOM. . . . . . TEMP
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       0.531   TIME= 13:38:28
+ Present time 0 is less than or equal to the previous time.  Time will   
+ default to 1.                                                           
+
+ *** NOTE ***                            CP =       0.531   TIME= 13:38:28
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+  
+  
+     D I S T R I B U T E D   D O M A I N   D E C O M P O S E R
+  
+  ...Number of elements: 800
+  ...Number of nodes:    861
+  ...Decompose to 4 CPU domains
+  ...Element load balance ratio =     1.000
+
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+                                                  FOR THE LAST SUBSTEP
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= cylinder.mntr                                                                                                                                                                                                                                                       
+
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 7.50447945 at element 360.                                    
+ Minimum = 3.82881605 at element 761.                                    
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       800  PLANE55       0.000   0.000000
+ Time at end of element matrix formulation CP = 0.625.                   
+
+ DISTRIBUTED SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =         819,    Maximum wavefront =      7
+
+
+  Memory allocated on only this MPI rank (rank     0)
+  -------------------------------------------------------------------
+  Equation solver memory allocated                     =     0.381 MB
+  Equation solver memory required for in-core mode     =     0.366 MB
+  Equation solver memory required for out-of-core mode =     0.366 MB
+  Total (solver and non-solver) memory allocated       =   370.299 MB
+
+
+  Total memory summed across all MPI ranks on this machines
+  -------------------------------------------------------------------
+  Equation solver memory allocated                     =     1.534 MB
+  Equation solver memory required for in-core mode     =     1.471 MB
+  Equation solver memory required for out-of-core mode =     1.456 MB
+  Total (solver and non-solver) memory allocated       =   664.389 MB
+
+ *** NOTE ***                            CP =       0.641   TIME= 13:38:28
+ The Distributed Sparse Matrix Solver is currently running in the        
+ in-core memory mode.  This memory mode uses the most amount of memory   
+ in order to avoid using the hard drive as much as possible, which most  
+ often results in the fastest solution time.  This mode is recommended   
+ if enough physical memory is present to accommodate all of the solver   
+ data.                                                                   
+ Distributed sparse solver maximum pivot= 29.7822984 at node 696 TEMP.   
+ Distributed sparse solver minimum pivot= 4.77811339 at node 11 TEMP.    
+ Distributed sparse solver minimum pivot in absolute value= 4.77811339   
+ at node 11 TEMP.                                                        
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       800  PLANE55       0.000   0.000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       800  PLANE55       0.000   0.000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+
+ *** MAPDL BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        0.062 MB WRITTEN ON ASSEMBLED MATRIX FILE: cylinder0.full
+        0.375 MB WRITTEN ON RESULTS FILE: cylinder0.rth
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =         1.250
+
+
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2025 R1          25.1     ***
+ Ansys Mechanical Enterprise                       
+ 20120530  VERSION=WINDOWS x64   13:38:29  DEC 07, 2026 CP=      1.312
+
+ Steady conduction and thermal stress in a long thick cylinder                 
+
+
+
+          ***** MAPDL RESULTS INTERPRETATION (POST1) *****
+
+ *** NOTE ***                            CP =       1.312   TIME= 13:38:29
+ Reading results into the database (SET command) will update the current 
+ displacement and force boundary conditions in the database with the     
+ values from the results file for that load set.  Note that any          
+ subsequent solutions will use these values unless action is taken to    
+ either SAVE the current values or not overwrite them (/EXIT,NOSAVE).    
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE= Steady conduction and thermal stress in a long thick cylinder           
+
+ *GET  NN        FROM  NODE  ITEM=COUN       VALUE=  861.000000     
+
+ SET PARAMETER DIMENSIONS ON  TFIELD TYPE=ARRA  DIMENSIONS=   861     1     1
+
+ *DO LOOP ON PARAMETER= I FROM  1.0000     TO  861.00     BY  1.0000    
+
+ *GET  TFIELD    FROM  NODE      1  ITEM=TEMP       VALUE=  80.0000000    
+
+ *ENDDO  INDEX= I                               
+
+ EXIT THE MAPDL POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =         1.344
+
+
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2025 R1          25.1     ***
+ Ansys Mechanical Enterprise                       
+ 20120530  VERSION=WINDOWS x64   13:38:29  DEC 07, 2026 CP=      1.344
+
+ Steady conduction and thermal stress in a long thick cylinder                 
+
+
+
+          ***** MAPDL ANALYSIS DEFINITION (PREP7) *****
+
+ DELETE SPECIFIED CONSTRAINT TEMP FOR SELECTED NODES
+  RANGE       1 TO     861 BY       1
+
+ NUMBER OF SPECIFIED CONSTRAINTS DELETED=      42
+
+ ELEMENT TYPE          2 IS PLANE182     2-D 4-NODE PLANE STRS SOLID 
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    TEMP
+  AXISYMMETRIC MODEL
+
+ ELEMENT TYPE       2 IS PLANE182     4-NODE AXISYMMETRIC SOLID   
+  KEYOPT( 1- 6)=        0      0      1        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    TEMP
+  AXISYMMETRIC MODEL
+
+ MODIFY ALL SELECTED ELEMENTS TO HAVE  TYPE =         2
+
+ MATERIAL          1     EX   =  0.2000000E+12  
+
+ MATERIAL          1     PRXY =  0.3000000      
+
+ MATERIAL          1     ALPX =  0.1200000E-04  
+
+
+ ***** ROUTINE COMPLETED *****  CP =         1.344
+
+
+
+ *****  MAPDL SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ REFERENCE TEMPERATURE=  20.000  (TUNIF=  20.000)
+
+ SELECT       FOR ITEM=LOC  COMPONENT=Y     BETWEEN  0.0000     AND   0.0000    
+   KABS=  0.  TOLERANCE= 0.100000E-05
+
+         41  NODES (OF        861  DEFINED) SELECTED BY  NSEL  COMMAND.
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES            1 TO         861 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SELECT       FOR ITEM=LOC  COMPONENT=Y     BETWEEN 0.10000E-01 AND  0.10000E-01
+   KABS=  0.  TOLERANCE= 0.500000E-04
+
+         41  NODES (OF        861  DEFINED) SELECTED BY  NSEL  COMMAND.
+
+ COUPLED SET =          1  DIRECTION= UY    TOTAL NODES=       41
+ MAXIMUM COUPLED SET NUMBER =          1
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ READ SOLUTION RESULTS DATA ( TEMP ) FROM LOAD STEP=     1  SUBSTEP=     1
+ TIME=  0.00000      ON FILE= cylinder.rth                                                                                                                                                                                                                                                        
+ APPLY TEMPERATURES AS BODY FORCE LOAD.
+
+ TEMPERATURES AT       861 SELECTED NODES WERE STORED.
+ TEMPERATURES AT         0 SELECTED ELEMENTS (SHELL131/SHELL132) WERE STORED.
+ TEMPERATURES AT         0 SELECTED ELEMENTS (SOLID278/SOLID279) WERE STORED.
+ TEMPERATURES AT         0 SELECTED ELEMENTS (SHELL294) WERE STORED.
+ READ FROM LOAD STEP=     1  SUBSTEP=     1  TIME=  1.00000    
+
+ *****  MAPDL SOLVE    COMMAND  *****
+
+ *** NOTE ***                            CP =       1.375   TIME= 13:38:29
+ Axisymmetric elements are present.  The nodal loads input with the F    
+ commands and the reaction forces are on a full circle basis.  This      
+ differs from the pre-MAPDL 5.0 interpretation.                          
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE  2 IS PLANE182 WITH AXISYMMETRIC OPTION. IT IS ASSOCIATED WITH
+ LINEAR MATERIALS ONLY AND POISSON'S RATIO IS NOT GREATER THAN 0.49.
+ KEYOPT(1)=3 IS SUGGESTED.
+
+
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2025 R1          25.1     ***
+ Ansys Mechanical Enterprise                       
+ 20120530  VERSION=WINDOWS x64   13:38:29  DEC 07, 2026 CP=      1.375
+
+ Steady conduction and thermal stress in a long thick cylinder                 
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .AXISYMMETRIC         
+   DEGREES OF FREEDOM. . . . . . UX   UY   TEMP
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       1.375   TIME= 13:38:29
+ Present time 0 is less than or equal to the previous time.  Time will   
+ default to 1.                                                           
+
+ *** NOTE ***                            CP =       1.375   TIME= 13:38:29
+ The Solution Control Option is only valid for single field structural,  
+ single field thermal, single field diffusion, coupled                   
+ thermal-diffusion analyses and coupled-field analyses with structural   
+ degrees of freedom.  The SOLCONTROL,ON command (if present) has been    
+ de-activated.                                                           
+
+ *** NOTE ***                            CP =       1.375   TIME= 13:38:29
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+  
+  
+     D I S T R I B U T E D   D O M A I N   D E C O M P O S E R
+  
+  ...Number of elements: 800
+  ...Number of nodes:    861
+  ...Decompose to 4 CPU domains
+  ...Element load balance ratio =     1.000
+
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+                                                  FOR THE LAST SUBSTEP
+
+
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 2.544742541E+10 at element 800.                               
+ Minimum = 1.301278053E+10 at element 721.                               
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        2       800  PLANE182      0.016   0.000020
+ Time at end of element matrix formulation CP = 1.53125.                 
+
+ DISTRIBUTED SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =        1641,    Maximum wavefront =     21
+
+
+  Memory allocated on only this MPI rank (rank     0)
+  -------------------------------------------------------------------
+  Equation solver memory allocated                     =     0.576 MB
+  Equation solver memory required for in-core mode     =     0.555 MB
+  Equation solver memory required for out-of-core mode =     0.555 MB
+  Total (solver and non-solver) memory allocated       =   384.666 MB
+
+
+  Total memory summed across all MPI ranks on this machines
+  -------------------------------------------------------------------
+  Equation solver memory allocated                     =     2.276 MB
+  Equation solver memory required for in-core mode     =     2.190 MB
+  Equation solver memory required for out-of-core mode =     2.190 MB
+  Total (solver and non-solver) memory allocated       =   710.261 MB
+
+ *** NOTE ***                            CP =       1.547   TIME= 13:38:29
+ The Distributed Sparse Matrix Solver is currently running in the        
+ in-core memory mode.  This memory mode uses the most amount of memory   
+ in order to avoid using the hard drive as much as possible, which most  
+ often results in the fastest solution time.  This mode is recommended   
+ if enough physical memory is present to accommodate all of the solver   
+ data.                                                                   
+ Distributed sparse solver maximum pivot= 1.065951901E+11 at node 821    
+ UY.                                                                     
+ Distributed sparse solver minimum pivot= 4.579701239E+09 at node 821    
+ UX.                                                                     
+ Distributed sparse solver minimum pivot in absolute value=              
+ 4.579701239E+09 at node 821 UX.                                         
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        2       800  PLANE182      0.047   0.000059
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        2       800  PLANE182      0.016   0.000020
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+
+ *** MAPDL BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        0.125 MB WRITTEN ON ASSEMBLED MATRIX FILE: cylinder0.full
+        0.438 MB WRITTEN ON RESULTS FILE: cylinder0.rst
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =         1.672
+
+
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2025 R1          25.1     ***
+ Ansys Mechanical Enterprise                       
+ 20120530  VERSION=WINDOWS x64   13:38:30  DEC 07, 2026 CP=      1.766
+
+ Steady conduction and thermal stress in a long thick cylinder                 
+
+
+
+          ***** MAPDL RESULTS INTERPRETATION (POST1) *****
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE= Steady conduction and thermal stress in a long thick cylinder           
+
+ RSYS KEY SET TO   0
+
+ USE THE GLOBAL COORDINATE SYSTEM FOR SOLUTION RESULTS
+
+ OPENED FILE= nodes.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= I FROM  1.0000     TO  861.00     BY  1.0000    
+
+ *GET  RAD       FROM  NODE         1  ITEM=LOC  X     VALUE= 0.200000000E-001
+
+ *GET  AXPOS     FROM  NODE         1  ITEM=LOC  Y     VALUE=  0.00000000     
+
+ *GET  UR        FROM  NODE      1  ITEM=U    X     VALUE= 0.558805080E-05
+
+ *GET  UZ        FROM  NODE      1  ITEM=U    Y     VALUE=  0.00000000    
+
+ *GET  HOOP      FROM  NODE      1  ITEM=S    Z     VALUE= -128141544.    
+
+ PARAMETER TVAL =     80.00000000    
+
+ *ENDDO  INDEX= I                               
+
+  COMMAND FILE CLOSED 
+
+
+ *GET  NE        FROM  ELEM  ITEM=COUN           VALUE=  800.000000    
+
+ OPENED FILE= elements.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= I FROM  1.0000     TO  800.00     BY  1.0000    
+
+ *GET  N1        FROM  ELEM         1  ITEM=NODE 1         VALUE=  1.00000000    
+
+ *GET  N2        FROM  ELEM         1  ITEM=NODE 2         VALUE=  2.00000000    
+
+ *GET  N3        FROM  ELEM         1  ITEM=NODE 3         VALUE=  43.0000000    
+
+ *GET  N4        FROM  ELEM         1  ITEM=NODE 4         VALUE=  42.0000000    
+
+ *ENDDO  INDEX= I                               
+
+  COMMAND FILE CLOSED 
+
+
+ EXIT THE MAPDL POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =         2.016
+
+
+
+ ***** END OF INPUT ENCOUNTERED *****
+
+ PURGE ALL SOLUTION AND POST DATA
+ SAVE ALL MODEL DATA
+
+ ALL CURRENT MAPDL DATA WRITTEN TO FILE NAME= cylinder.db
+  FOR POSSIBLE RESUME FROM THIS POINT
+
+
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          0
+ NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
+
++--------------------- M A P D L   S T A T I S T I C S ------------------------+
+
+Release: 2025 R1            Build: 25.1       Update: UP20241202   Platform: WINDOWS x64 
+Date Run: 12/07/2026   Time: 13:38     Process ID: 3308
+Operating System: Windows 11  (Build: 26300)
+
+Processor Model: Intel(R) Core(TM) 5 220H
+
+Compiler: Intel(R) Fortran Compiler Classic Version 2021.9  (Build: 20230302)
+          Intel(R) C/C++ Compiler Classic Version 2021.9  (Build: 20230302)
+          Intel(R) oneAPI Math Kernel Library Version 2023.1-Product Build 20230303
+
+Number of machines requested            :    1
+Total number of cores available         :   16
+Number of physical cores available      :   12
+Number of processes requested           :    4
+Number of threads per process requested :    1
+Total number of cores requested         :    4 (Distributed Memory Parallel)               
+MPI Type: INTELMPI
+MPI Version: Intel(R) MPI Library 2021.13 for Windows* OS
+
+
+GPU Acceleration: Not Requested
+
+Job Name: cylinder0
+Input File: C:\Users\yangy\AppData\Local\Temp\cyl_20261207_133748\cylinder.dat
+
+  Core                Machine Name   Working Directory
+ -----------------------------------------------------
+     0               YANGYUHENG701   C:\Users\yangy\AppData\Local\Temp\cyl_20261207_133748
+     1               YANGYUHENG701   C:\Users\yangy\AppData\Local\Temp\cyl_20261207_133748
+     2               YANGYUHENG701   C:\Users\yangy\AppData\Local\Temp\cyl_20261207_133748
+     3               YANGYUHENG701   C:\Users\yangy\AppData\Local\Temp\cyl_20261207_133748
+ 
+Latency time from master to core     1 =    1.391 microseconds
+Latency time from master to core     2 =    1.403 microseconds
+Latency time from master to core     3 =    1.375 microseconds
+ 
+Communication speed from master to core     1 = 12406.37 MB/sec
+Communication speed from master to core     2 = 12635.44 MB/sec
+Communication speed from master to core     3 = 12882.24 MB/sec
+
+Total CPU time for main thread                    :        2.2 seconds
+Total CPU time summed for all threads             :        2.0 seconds
+
+Elapsed time spent obtaining a license            :        1.3 seconds
+Elapsed time spent pre-processing model (/PREP7)  :        0.0 seconds
+Elapsed time spent solution - preprocessing       :        0.0 seconds
+Elapsed time spent computing solution             :        0.9 seconds
+Elapsed time spent solution - postprocessing      :        0.0 seconds
+Elapsed time spent post-processing model (/POST1) :        0.3 seconds
+ 
+Equation solver used                              :            Sparse (symmetric)
+Equation solver computational rate                :        0.4 Gflops
+
+Sum of disk space used on all processes           :        3.1 MB
+
+Sum of memory used on all processes               :      190.0 MB
+Sum of memory allocated on all processes          :     2880.0 MB
+Physical memory available                         :         24 GB
+Total amount of I/O written to disk               :        0.0 GB
+Total amount of I/O read from disk                :        0.0 GB
+
++------------------ E N D   M A P D L   S T A T I S T I C S -------------------+
+
+
+ *-----------------------------------------------------------------------------*
+ |                                                                             |
+ |                               RUN COMPLETED                                 |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Ansys MAPDL 2025 R1         Build 25.1         UP20241202    WINDOWS x64   |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Database Requested(-db)     1024 MB     Scratch Memory Requested   1024 MB |
+ |  Max Database Used(Master)      3 MB     Max Scratch Used(Master)     46 MB |
+ |  Max Database Used(Workers)     1 MB     Max Scratch Used(Workers)    46 MB |
+ |  Sum Database Used(All)         6 MB     Sum Scratch Used(All)       184 MB |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |        CP Time      (sec) =          2.047       Time  =  13:38:30          |
+ |        Elapsed Time (sec) =          5.000       Date  =  12/07/2026        |
+ |                                                                             |
+ *-----------------------------------------------------------------------------*

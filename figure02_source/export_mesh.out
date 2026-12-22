@@ -1,0 +1,371 @@
+
+ Ansys Mechanical Enterprise                       
+
+
+ *------------------------------------------------------------------*
+ |                                                                  |
+ |   W E L C O M E   T O   T H E   A N S Y S (R)  P R O G R A M     |
+ |                                                                  |
+ *------------------------------------------------------------------*
+
+
+
+
+ ***************************************************************
+ *         ANSYS MAPDL 2025 R1          LEGAL NOTICES          *
+ ***************************************************************
+ *                                                             *
+ * Copyright 1971-2025 Ansys, Inc.  All rights reserved.       *
+ * Unauthorized use, distribution or duplication is            *
+ * prohibited.                                                 *
+ *                                                             *
+ * Ansys is a registered trademark of Ansys, Inc. or its       *
+ * subsidiaries in the United States or other countries.       *
+ * See the Ansys, Inc. online documentation or the Ansys, Inc. *
+ * documentation CD or online help for the complete Legal      *
+ * Notice.                                                     *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * THIS ANSYS SOFTWARE PRODUCT AND PROGRAM DOCUMENTATION       *
+ * INCLUDE TRADE SECRETS AND CONFIDENTIAL AND PROPRIETARY      *
+ * PRODUCTS OF ANSYS, INC., ITS SUBSIDIARIES, OR LICENSORS.    *
+ * The software products and documentation are furnished by    *
+ * Ansys, Inc. or its subsidiaries under a software license    *
+ * agreement that contains provisions concerning               *
+ * non-disclosure, copying, length and nature of use,          *
+ * compliance with exporting laws, warranties, disclaimers,    *
+ * limitations of liability, and remedies, and other           *
+ * provisions.  The software products and documentation may be *
+ * used, disclosed, transferred, or copied only in accordance  *
+ * with the terms and conditions of that software license      *
+ * agreement.                                                  *
+ *                                                             *
+ * Ansys, Inc. is a UL registered                              *
+ * ISO 9001:2015 company.                                      *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * This product is subject to U.S. laws governing export and   *
+ * re-export.                                                  *
+ *                                                             *
+ * For U.S. Government users, except as specifically granted   *
+ * by the Ansys, Inc. software license agreement, the use,     *
+ * duplication, or disclosure by the United States Government  *
+ * is subject to restrictions stated in the Ansys, Inc.        *
+ * software license agreement and FAR 12.212 (for non-DOD      *
+ * licenses).                                                  *
+ *                                                             *
+ ***************************************************************
+
+ 2025 R1 
+     
+ Point Releases and Patches installed:   
+     
+ Ansys, Inc. License Manager 2025 R1 
+ Viewer 2025 R1  
+ Discovery (full install) 2025 R1
+ Core WB Files 2025 R1   
+ Ansys Dynamic Reporting 2025 R1 
+ BladeModeler 2025 R1
+ CFD-Post only 2025 R1   
+ CFX (includes CFD-Post) 2025 R1 
+ Chemkin 2025 R1 
+ EnSight 2025 R1 
+ FENSAP-ICE 2025 R1  
+ Fluent (includes CFD-Post) 2025 R1  
+ Polyflow (includes CFD-Post) 2025 R1
+ Forte (includes EnSight) 2025 R1
+ ICEM CFD 2025 R1
+ Rocky 2025 R1   
+ TurboGrid 2025 R1   
+ optiSLang 2025 R1   
+ Remote Solve Manager Standalone Services 2025 R1
+ Autodyn 2025 R1 
+ Customization Files for User Programmable Features 2025 R1  
+ LS-DYNA 2025 R1 
+ Material Calibration App 2025 R1
+ Material Designer 2025 R1   
+ Mechanical Products 2025 R1 
+ Motion 2025 R1  
+ Sherlock 2025 R1
+ ACIS Geometry Interface 2025 R1 
+ AutoCAD Geometry Interface 2025 R1  
+ Catia, Version 4 Geometry Interface 2025 R1 
+ Catia, Version 5 Geometry Interface 2025 R1 
+ Catia, Version 6 Geometry Interface 2025 R1 
+ Creo Elements/Direct Modeling Geometry Interface 2025 R1
+ Creo Parametric Geometry Interface 2025 R1  
+ Inventor Geometry Interface 2025 R1 
+ JTOpen Geometry Interface 2025 R1   
+ NX Geometry Interface 2025 R1   
+ Parasolid Geometry Interface  2025 R1   
+ Solid Edge Geometry Interface 2025 R1   
+ SOLIDWORKS Geometry Interface 2025 R1   
+
+
+          *****  MAPDL COMMAND LINE ARGUMENTS  *****
+  INITIAL JOBNAME              = mesh_final                                                                                                                                                                                                                                              
+  BATCH MODE REQUESTED (-b)    = LIST
+  INPUT FILE COPY MODE (-c)    = COPY
+  INPUT FILE NAME              = C:\Users\yangy\AppData\Local\Temp\cylinder_fig2_14faf821\export_mesh_final.dat
+  OUTPUT FILE NAME             = C:\Users\yangy\AppData\Local\Temp\cylinder_fig2_14faf821\mesh_final.out
+
+ RELEASE= 2025 R1              BUILD= 25.1      UP20241202   VERSION=WINDOWS x64 
+ CURRENT JOBNAME=mesh_final0  15:32:29  DEC 07, 2026 CP=      0.062
+
+     1  /batch  
+     2  resume,cylinder,db  
+     3  ! Display-only sweep of the actual 2D solver mesh.  
+     4  /prep7  
+     5  allsel  
+     6  eextrude,axis,72,,,360  
+     7  *get,nevis,elem,0,count 
+     8  finish  
+     9  /title, 
+    10  /prep7  
+    11  /graphics,power 
+    12  /show,png   
+    13  /rgb,index,100,100,100,0
+    14  /rgb,index,0,0,0,15 
+    15  /rgb,index,96,96,96,14  
+    16  /rgb,index,18,18,18,13  
+    17  /gfile,2700 
+    18  /plopts,info,0  
+    19  /plopts,logo,0  
+    20  /plopts,date,0  
+    21  /plopts,frame,0 
+    22  /triad,off  
+    23  /edge,1,0   
+    24  /color,elem,lgra
+    25  /color,outl,dgra
+    26  /view,1,0,1.35,1
+    27  /vup,1,y
+    28  /auto,1 
+    29  eplot   
+    30  /show,close 
+    31  finish  
+    32  /exit,nosave
+    33      
+
+ RUN SETUP PROCEDURE FROM FILE= D:\Program Files\ANSYS Inc\v251\ANSYS\apdl\start.ans
+
+ /INPUT FILE= D:\Program Files\ANSYS Inc\v251\ANSYS\apdl\start.ans  LINE=       0
+
+ RESUME ANSYS DATA FROM FILE NAME=cylinder.db                                                                                                                                                                                                                                                         
+
+ *** MAPDL GLOBAL STATUS *** 
+
+ TITLE = Steady conduction and thermal stress in a long thick cylinder         
+ ANALYSIS TYPE =  STATIC (STEADY-STATE)
+         2 ELEM TYPES DEFINED    MAX ELEM TYPE NUMBER =             2
+      1600 ELEMENTS DEFINED      MAX ELEMENT NUMBER =            1600
+      1701 NODES DEFINED         MAX NODE NUMBER =               1701
+         1 MATERIALS DEFINED     MAX MATERIAL NUMBER =              1
+         0 REAL CONSTS DEFINED   MAX REAL CONST NUMBER =            0
+         0 SECTIONS DEFINED      MAX SECTION NUMBER =               0
+         0 COORD SYS DEFINED     MAX COORD SYS NUMBER =             0
+         1 COUPLING EQNS DEFINED MAX COUPLING EQN NUMBER =          1
+ 
+ ACTIVE COORDINATE SYSTEM             =          0  (CARTESIAN)
+ NUMBER OF DEFINED NODAL CONSTRAINTS  =         81
+ NUMBER OF DEFINED NODAL LOADS        =          0
+ NUMBER OF DEFINED ELEM SURFACE LOADS =          0
+ NUMBER OF DEFINED ELEM BODY LOADS    =          0
+ NUMBER OF DEFINED NODE BODY FORCES   =          0
+
+ INITIAL JOBNAME = mesh_final
+ CURRENT JOBNAME = mesh_final
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2025 R1          25.1     ***
+ Ansys Mechanical Enterprise                       
+ 20120530  VERSION=WINDOWS x64   15:32:29  DEC 07, 2026 CP=      0.250
+
+ Steady conduction and thermal stress in a long thick cylinder                 
+
+
+
+          ***** MAPDL ANALYSIS DEFINITION (PREP7) *****
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ Plane elements were successfully extruded into brick elements
+  Number of quad elements split    =       0
+  Number of elements extruded      =    1600
+  Number of nodes created          =  120771
+  Number of elements created       =  113600
+  Number of element types created  =       1
+  Number of contact pairs created  =       0
+  Number of elements unselected    =       0
+
+ *GET  NEVIS     FROM  ELEM  ITEM=COUN           VALUE=  115200.000    
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.641
+
+
+
+ TITLE= 
+                                                                               
+
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2025 R1          25.1     ***
+ Ansys Mechanical Enterprise                       
+ 20120530  VERSION=WINDOWS x64   15:32:30  DEC 07, 2026 CP=      0.641
+
+                                                                               
+
+
+
+          ***** MAPDL ANALYSIS DEFINITION (PREP7) *****
+
+ Use PowerGraphics for solid and shell elements
+
+ *** NOTE ***                            CP =       0.641   TIME= 15:32:30
+ Facet level set to 1 for maximum speed                                  
+  Use /EFACET,2 for curved boundaries.                                   
+
+ /SHOW SWITCH PLOTS TO  PNG         - RASTER MODE.
+
+ RED=100% GREEN=100% BLUE=100%
+  for color index  0.
+
+ RED=0% GREEN=0% BLUE=0%
+  for color index 15.
+
+ RED=96% GREEN=96% BLUE=96%
+  for color index 14.
+
+ RED=18% GREEN=18% BLUE=18%
+  for color index 13.
+
+ GRAPHICS FILE PIXEL RESOLUTION =   2400
+ INFO LEGEND DISPLAY = 0   
+ LOGO DISPLAY = 0
+ DATE/TIME DISPLAY = 0
+ FRAME DISPLAY = 0   
+ XYZ TRIAD DISPLAY SET TO OFF         
+
+ EDGE KEY FOR WINDOW 1 IS 0 WITH TOLERANCE ANGLE OF  45.0 DEGREES.
+ ALL ELEM COLORS SET TO LIGHT-GRAY                       
+
+ OUTLINE COLOR SET TO DARK-GRAY                        
+
+ view point for window  1    0.0000      1.3500      1.0000    
+
+ VIEW UP DIRECTION FOR WINDOW 1 IS GCS  Y AXIS
+
+ AUTOMATIC SCALING FOR WINDOW 1
+    DISTANCE AND FOCUS POINT AUTOMATICALLY CALCULATED
+
+ PRODUCE ELEMENT PLOT IN DSYS =   0
+
+ CUMULATIVE DISPLAY NUMBER   1 WRITTEN TO FILE mesh_final000.png - RASTER MODE.
+ DISPLAY TITLE= 
+                                                                         
+
+ *** NOTE ***
+
+  libpng version 1.0.8 - July 24, 2000
+    Copyright (c) 1998-2000 Glenn Randers-Pehrson
+    Copyright (c) 1996, 1997 Andreas Dilger
+    Copyright (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.
+
+ ZLIB Version 1.2.13 Copyright (C) 1995-1998 Jean-loup Gailly and Mark Adler
+
+
+ ***** ROUTINE COMPLETED *****  CP =         1.359
+
+
+
+ EXIT MAPDL WITHOUT SAVING DATABASE
+
+
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          0
+ NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
+
++--------------------- M A P D L   S T A T I S T I C S ------------------------+
+
+Release: 2025 R1            Build: 25.1       Update: UP20241202   Platform: WINDOWS x64 
+Date Run: 12/07/2026   Time: 15:32     Process ID: 25092
+Operating System: Windows 11  (Build: 26300)
+
+Processor Model: Intel(R) Core(TM) 5 220H
+
+Compiler: Intel(R) Fortran Compiler Classic Version 2021.9  (Build: 20230302)
+          Intel(R) C/C++ Compiler Classic Version 2021.9  (Build: 20230302)
+          Intel(R) oneAPI Math Kernel Library Version 2023.1-Product Build 20230303
+
+Number of machines requested            :    1
+Total number of cores available         :   16
+Number of physical cores available      :   12
+Number of processes requested           :    4
+Number of threads per process requested :    1
+Total number of cores requested         :    4 (Distributed Memory Parallel)               
+MPI Type: INTELMPI
+MPI Version: Intel(R) MPI Library 2021.13 for Windows* OS
+
+
+GPU Acceleration: Not Requested
+
+Job Name: mesh_final0
+Input File: C:\Users\yangy\AppData\Local\Temp\cylinder_fig2_14faf821\export_mesh_final.dat
+
+  Core                Machine Name   Working Directory
+ -----------------------------------------------------
+     0               YANGYUHENG701   C:\Users\yangy\AppData\Local\Temp\cylinder_fig2_14faf821
+     1               YANGYUHENG701   C:\Users\yangy\AppData\Local\Temp\cylinder_fig2_14faf821
+     2               YANGYUHENG701   C:\Users\yangy\AppData\Local\Temp\cylinder_fig2_14faf821
+     3               YANGYUHENG701   C:\Users\yangy\AppData\Local\Temp\cylinder_fig2_14faf821
+ 
+Latency time from master to core     1 =    1.920 microseconds
+Latency time from master to core     2 =    1.667 microseconds
+Latency time from master to core     3 =    1.650 microseconds
+ 
+Communication speed from master to core     1 = 12903.85 MB/sec
+Communication speed from master to core     2 = 12449.81 MB/sec
+Communication speed from master to core     3 = 13371.44 MB/sec
+
+Total CPU time for main thread                    :        1.5 seconds
+Total CPU time summed for all threads             :        1.4 seconds
+
+Elapsed time spent obtaining a license            :        1.3 seconds
+Elapsed time spent pre-processing model (/PREP7)  :        1.1 seconds
+Elapsed time spent solution - preprocessing       :        0.0 seconds
+Elapsed time spent computing solution             :        0.0 seconds
+Elapsed time spent solution - postprocessing      :        0.0 seconds
+Elapsed time spent post-processing model (/POST1) :        0.0 seconds
+ 
+
+Sum of disk space used on all processes           :        0.0 MB
+
+Sum of memory used on all processes               :      247.0 MB
+Sum of memory allocated on all processes          :     2880.0 MB
+Physical memory available                         :         24 GB
+Total amount of I/O written to disk               :        0.0 GB
+Total amount of I/O read from disk                :        0.0 GB
+
++------------------ E N D   M A P D L   S T A T I S T I C S -------------------+
+
+
+ *-----------------------------------------------------------------------------*
+ |                                                                             |
+ |                               RUN COMPLETED                                 |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Ansys MAPDL 2025 R1         Build 25.1         UP20241202    WINDOWS x64   |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Database Requested(-db)     1024 MB     Scratch Memory Requested   1024 MB |
+ |  Max Database Used(Master)    107 MB     Max Scratch Used(Master)    122 MB |
+ |  Max Database Used(Workers)     1 MB     Max Scratch Used(Workers)     5 MB |
+ |  Sum Database Used(All)       110 MB     Sum Scratch Used(All)       137 MB |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |        CP Time      (sec) =          1.406       Time  =  15:32:31          |
+ |        Elapsed Time (sec) =          4.000       Date  =  12/07/2026        |
+ |                                                                             |
+ *-----------------------------------------------------------------------------*

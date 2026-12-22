@@ -1,0 +1,7 @@
+/batch
+/prep7
+/units,si
+cylind,0.020,0.040,0,0.010
+igesout,cylinder_geometry,igs
+finish
+/exit,nosave

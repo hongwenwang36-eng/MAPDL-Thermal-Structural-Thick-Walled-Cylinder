@@ -1,0 +1,12 @@
+{
+  "tool": "run_mapdl_input",
+  "version": "2025 R1",
+  "ok": true,
+  "input_file": "C:\\Users\\yangy\\AppData\\Local\\Temp\\cyl_20261207_133748_fine\\cylinder.dat",
+  "process": {
+    "returncode": 0,
+    "elapsed_seconds": 4.451,
+    "stdout": "",
+    "stderr": ""
+  }
+}
